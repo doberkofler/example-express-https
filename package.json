@@ -9,6 +9,7 @@
 	"scripts": {
 		"build": "esbuild lib/index.ts --bundle --legal-comments=none --format=esm --platform=node --sourcemap --target=node26 --outdir=./out --banner:js='import { createRequire } from \"node:module\"; const require = createRequire(import.meta.url);'",
 		"build:p": "esbuild lib/index.ts --bundle --minify --legal-comments=none --format=esm --platform=node --sourcemap --target=node26 --outdir=./out --banner:js='import { createRequire } from \"node:module\"; const require = createRequire(import.meta.url);'",
+		"release": "release-it",
 		"typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
 		"lint": "oxlint",
 		"knip": "knip",
@@ -28,6 +29,7 @@
 		"zod": "4.6.7"
 	},
 	"devDependencies": {
+		"@release-it/conventional-changelog": "12.0.2",
 		"@types/compression": "1.8.1",
 		"@types/cookie-parser": "1.4.10",
 		"@types/debug": "4.1.13",
@@ -43,6 +45,7 @@
 		"oxfmt": "0.85.0",
 		"oxlint": "1.100.0",
 		"oxlint-tsgolint": "7.1.2000",
+		"release-it": "21.3.0",
 		"supertest": "7.3.2",
 		"typescript": "7.1.2",
 		"vitest": "5.1.2"
