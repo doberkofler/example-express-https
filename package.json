@@ -1,5 +1,5 @@
 {
-	"name": "https_server",
+	"name": "example-express-https",
 	"version": "1.0.0",
 	"private": true,
 	"description": "custom http server",

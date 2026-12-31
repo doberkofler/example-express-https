@@ -1,4 +1,4 @@
-# Agent Rules for https_server
+# Agent Rules for example-express-https
 
 Small Express HTTPS server with session-based login and a local self-signed
 certificate generator.

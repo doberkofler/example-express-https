@@ -11,7 +11,7 @@ import {sessionGetUsername, sessionSetUsername} from './session.js';
 
 import {type configType} from './config.js';
 
-const debug = createDebug('https_server:app');
+const debug = createDebug('example-express-https:app');
 
 const loginBody = z.object({
 	username: z.string().min(1),

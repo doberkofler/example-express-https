@@ -1,4 +1,4 @@
-# https_server
+# example-express-https
 
 Small Express HTTPS server with session-based login and a generated self-signed
 certificate for local development.
