@@ -24,8 +24,8 @@ importers:
         specifier: 1.19.0
         version: 1.19.0
       node-forge:
-        specifier: 1.6.0
-        version: 1.6.0
+        specifier: 1.7.0
+        version: 1.7.0
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -1813,8 +1813,8 @@ packages:
     resolution: {integrity: sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg==}
     engines: {node: '>=18'}
 
-  node-forge@1.6.0:
-    resolution: {integrity: sha512-MB+160A8MGJsG0/G+C7SGrCWEsgVwEjEREP5IVhzAQjXZjOkxAffAI3PkS7ZzWgwR3goxvSmh+AC7udl/1T0dA==}
+  node-forge@1.7.0:
+    resolution: {integrity: sha512-eE8X2Vwr9PRJiSjqY5fNwHJDOd5YWiCYv9x72Ur0NnK5NtqfMdgoKePqTZLgz59fOwdEzM/a/S9IK83AXN08XQ==}
     engines: {node: '>= 6.13.0'}
 
   object-inspect@1.14.0:
@@ -3552,7 +3552,7 @@ snapshots:
     dependencies:
       content-type: 2.1.0
 
-  node-forge@1.6.0: {}
+  node-forge@1.7.0: {}
 
   object-inspect@1.14.0: {}
 
