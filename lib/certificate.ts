@@ -1,29 +1,40 @@
 import forge from 'node-forge';
+
 import {textLoad} from './io.js';
 
-type certificateType = {
-	key: string,
-	cert: string,
+export type certificateType = {
+	key: string;
+	cert: string;
 };
 
+type altNameType = {
+	type: number;
+	value?: string;
+	ip?: string;
+};
+
+/**
+ * Load the certificate and key from the working directory.
+ *
+ * @returns the PEM encoded key and certificate
+ */
 export const loadCertificate = (): certificateType => {
 	const privateKey = textLoad('certificate.key');
 	const certificate = textLoad('certificate.cert');
-	
+
 	return {
 		key: privateKey,
-		cert: certificate
+		cert: certificate,
 	};
 };
 
-export const generateCertificate = (): certificateType => {
-	return generateX509Certificate([
-		{type: 6, value: 'http://localhost'},
-		{type: 7, ip: '127.0.0.1'},
-	]);
-};
-
-export const generateX509Certificate = (altNames: unknown): certificateType => {
+/**
+ * Generate a self-signed X.509 certificate.
+ *
+ * @param altNames - the subject alternative names
+ * @returns the generated PEM encoded key and certificate
+ */
+export const generateX509Certificate = (altNames: readonly altNameType[]): certificateType => {
 	const issuer = [
 		{name: 'commonName', value: 'example.com'},
 		{name: 'organizationName', value: 'E Corp'},
@@ -34,7 +45,7 @@ export const generateX509Certificate = (altNames: unknown): certificateType => {
 		{name: 'keyUsage', keyCertSign: true, digitalSignature: true, nonRepudiation: true, keyEncipherment: true, dataEncipherment: true},
 		{name: 'extKeyUsage', serverAuth: true, clientAuth: true, codeSigning: true, emailProtection: true, timeStamping: true},
 		{name: 'nsCertType', client: true, server: true, email: true, objsign: true, sslCA: true, emailCA: true, objCA: true},
-		{name: 'subjectAltName', altNames},
+		{name: 'subjectAltName', altNames: [...altNames]},
 		{name: 'subjectKeyIdentifier'},
 	];
 	const keys = forge.pki.rsa.generateKeyPair(2048);
@@ -47,8 +58,20 @@ export const generateX509Certificate = (altNames: unknown): certificateType => {
 	cert.setIssuer(issuer);
 	cert.setExtensions(certificateExtensions);
 	cert.sign(keys.privateKey);
+
 	return {
 		key: forge.pki.privateKeyToPem(keys.privateKey),
 		cert: forge.pki.certificateToPem(cert),
 	};
 };
+
+/**
+ * Generate a self-signed certificate for localhost.
+ *
+ * @returns the generated PEM encoded key and certificate
+ */
+export const generateCertificate = (): certificateType =>
+	generateX509Certificate([
+		{type: 6, value: 'http://localhost'},
+		{type: 7, ip: '127.0.0.1'},
+	]);

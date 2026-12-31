@@ -1,4 +1,5 @@
 # Logs
+*.log
 .DS_Store
 
 # Dependencies
@@ -8,14 +9,14 @@ node_modules/
 coverage
 
 # Transpiled files
+dist/
 out/
 
 # VS Code
 .vscode
 !.vscode/tasks.js
 
-# Optional npm cache directory
+# Optional caches
 .npm
-
-# Optional eslint cache
 .eslintcache
+.oxlintcache
